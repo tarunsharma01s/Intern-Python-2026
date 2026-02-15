@@ -1,0 +1,17 @@
+terraform {
+  required_providers {
+    google = {
+      source = "hashicorp/google"
+      version = "~> 3.84"
+    }
+  }
+}
+
+resource "google_project_iam_binding" "sample_iam_binding" {
+  project = "qwiklabs-gcp-02-b9555f1fb697"
+  role    = "roles/viewer"
+
+  members = [
+    "user:student-04-3c01d6d49cf2@qwiklabs.net"
+  ]
+}
